@@ -1,0 +1,94 @@
+/* 🌲 фон */
+.stage-forest.stage3 .background-image {
+  background-image: url("/assets/img/forestback3.png");
+  background-size: cover;
+  background-position: center;
+}
+
+/* 🧩 игровое поле */
+.game-field {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom, #d0f5d0, #f6fff6);
+  z-index: 50;
+}
+
+.game-field.hidden {
+  display: none;
+}
+
+.tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 1rem;
+  width: 90%;
+  height: 90%;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+/* 🟩 плитки */
+.tile {
+  background: #fff;
+  border: 2px solid #7fbf7f;
+  border-radius: 1rem;
+  color: #225522;
+  font-size: 2rem;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0, 80, 0, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.tile:hover {
+  transform: translateY(-5px);
+  background: #f0fff0;
+}
+
+.tile.used {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+
+/* 🎭 злодей */
+.villain-container.fade-out {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+/* 🔘 кнопки */
+#startGameBtn.hidden,
+#backToMapBtn.hidden { display: none; }
+
+#startGameBtn, #backToMapBtn {
+  position: absolute;
+  padding: 1rem 2rem;
+  font-size: 1.5rem;
+  border: none;
+  border-radius: 1rem;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+  z-index: 40;
+}
+
+#startGameBtn {
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: #4caf50;
+}
+#startGameBtn:hover { background: #2e7d32; }
+
+#backToMapBtn {
+  bottom: 5%; left: 50%; transform: translateX(-50%);
+  background: #1e88e5;
+}
+#backToMapBtn:hover { background: #0d47a1; }

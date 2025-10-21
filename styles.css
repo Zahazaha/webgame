@@ -1,0 +1,306 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-size: 16px;
+  overflow: hidden;
+}
+
+@font-face {
+  font-family: 'MyFont';
+  src: url('../assets/fonts/ClickClack\ Regular.otf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  color: white;
+  font-family: 'MyFont', sans-serif;
+}
+
+#app { 
+  height: 100%; 
+  display: block; 
+}
+
+main {
+  position: relative;
+  height: 100%;
+  background: purple;
+}
+
+h1 {
+  font-size: 5rem;
+  margin: 0;
+}
+
+/* ============================= */
+/* Кнопки ТОЛЬКО для меню        */
+/* ============================= */
+.menu-buttons button {
+  font-size: 3rem;
+  text-align: center;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.6s ease;
+  will-change: transform, color;
+}
+
+@keyframes bounce {
+  0%   { transform: translateY(0); }
+  30%  { transform: translateY(-0.8rem); }
+  60%  { transform: translateY(0); }
+  100% { transform: translateY(0); }
+}
+
+.menu-buttons button:hover {
+  text-shadow: 0 0 20px rgba(192, 192, 192, 0.8);
+  animation: bounce 3s ease;
+}
+
+.menu-buttons button:active {
+  transform: translateY(-1.2rem);
+  text-shadow: 0 0 25px rgba(192, 192, 192, 1);
+}
+
+button, a {
+  font-family: 'MyFont', sans-serif;
+}
+
+/* ============================= */
+/* Фон                           */
+/* ============================= */
+.background-image {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+#fade-overlay {
+  position: fixed;
+  inset: 0;
+  background: black;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  z-index: 9999;
+}
+
+/* ============================= */
+/* Персонажи и злодеи            */
+/* ============================= */
+.character-container,
+.villain-container {
+  position: absolute;
+  bottom: -60%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  transition: bottom 1s ease;
+}
+
+.character-container.active,
+.villain-container.active {
+  bottom: 0%;
+}
+
+.character-container { left: 10%; }
+.villain-container { right: 10%; }
+
+.character img,
+.villain img {
+  display: block;
+  max-height: 50vh;
+  max-width: 30vw;
+  pointer-events: auto;
+  user-select: none;
+  transform: none !important;
+}
+
+.villain-container.fade-out {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+/* ============================= */
+/* Диалоговые окна               */
+/* ============================= */
+.dialog-box {
+  background: white;
+  color: black;
+  padding: 1rem 2rem;
+  border-radius: 1.5rem;
+  font-size: 20px;
+  line-height: 1.4;
+  opacity: 0;
+  width: 200px;
+  text-align: center;
+  position: relative;
+  z-index: 11;
+  transition: opacity 1s ease;
+}
+.dialog-box.active { opacity: 1; }
+
+/* ============================= */
+/* Overlay со словами            */
+/* ============================= */
+.word-overlay {
+  position: absolute;
+  inset: 0;
+  background: black;
+  color: white;
+  font-size: 10rem;
+  letter-spacing: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.word-overlay.visible { opacity: 1; }
+
+/* ============================= */
+/* Map Screen                    */
+/* ============================= */
+.map-screen {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.map-screen .background-image {
+  position: absolute;
+  inset: 0;
+  background-image: url("/assets/img/map3.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+.map-screen .menu-buttons {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding-top: 2rem;
+}
+
+.map-buttons {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  z-index: 2;
+}
+
+.map-buttons button {
+  background: transparent;
+  border: none;
+  color: transparent;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.map-buttons button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.map-buttons .kingdom {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.map-buttons .kingdom button {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  border: none;
+  color: transparent;
+  cursor: pointer;
+  z-index: 2;
+}
+.map-buttons .kingdom button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.map-buttons .kingdom .effect-area {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Элементы эффектов */
+.snowflake {
+  position: absolute;
+  top: -30px;
+  color: white;
+  font-size: 1.2rem;
+  opacity: 1;
+  animation: fallDown linear forwards;
+}
+
+@keyframes fallDown {
+  from { transform: translateY(0); }
+  to   { transform: translateY(220%); }
+}
+
+.snowflake.twinkle {
+  animation: twinkle ease-in-out infinite !important;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: translateY(0); }
+  50%      { opacity: 1; transform: translateY(0); }
+}
+.word-picture-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;  /* центрируем по вертикали */
+  gap: 1rem;
+  height: 100%;             /* контейнер на весь экран */
+}
+
+.word-picture-overlay p {
+  font-size: 4rem;
+  color: white;
+  margin: 0;
+  text-align: center;
+  letter-spacing: 5px;
+}
+.word-overlay img {
+  max-height: 70vh;   /* не выше 70% экрана по высоте */
+  max-width: 70vw;    /* и не шире 70% экрана */
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;     /* по центру */
+}
+/* Подсказка для кликабельных объектов */
+.clickable-hint {
+  animation: pulseHint 1.5s infinite ease-in-out;
+}
+
+@keyframes pulseHint {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.6));
+  }
+  50% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.9));
+  }
+}

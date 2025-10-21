@@ -1,0 +1,97 @@
+/* 🌌 Общий контейнер для снежных уровней */
+.stage-snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* 🏞 Базовый фон (без картинки, она задаётся в stage-файлах) */
+.background-image {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100vw auto;
+  z-index: 1;
+}
+
+/* 🌌 Небо */
+.sky {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 80%, #001122 0%, #000814 80%) no-repeat;
+  overflow: hidden;
+}
+
+/* сияние */
+.sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg,
+    rgba(47, 249, 163, 0.4),
+    rgba(0, 0, 0, 0.596),
+    rgba(255, 102, 196, 0.3),
+    rgb(0, 252, 143)
+  );
+  background-size: 400% 400%;
+  animation: auroraFlow 30s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes auroraFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ⭐ Звёзды */
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 0.3rem;
+  height: 0.3rem;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation:
+    twinkle 5s ease-in-out infinite,
+    moveStar var(--move-duration, 60s) linear infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 0.2; transform: scale(0.5); }
+}
+
+@keyframes moveStar {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(var(--dx), var(--dy)); }
+}
+
+/* ❄️ Снег */
+.snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -2rem;
+  color: white;
+  font-size: 2rem;
+  opacity: 0.9;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  from { transform: translateY(0); }
+  to   { transform: translateY(110vh); }
+}
